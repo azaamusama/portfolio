@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion } from "motion/react";
-import { ArrowUpRight, Github, Linkedin, Mail, FileText } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight, Github, Linkedin, Mail, FileText, Moon, Sun } from "lucide-react";
 
 const PROJECTS = [
   {
@@ -42,15 +43,58 @@ const PROJECTS = [
 ];
 
 export default function App() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark(!isDark);
+
   return (
     <div className="min-h-screen font-sans">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 px-6 py-8 md:px-12 flex justify-between items-baseline mix-blend-difference text-brand-bg">
+      <nav className="fixed top-0 left-0 w-full z-50 px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference text-brand-bg">
         <a href="#" className="text-xl font-bold tracking-tighter">UA.</a>
-        <div className="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest">
-          <a href="#work" className="hover:opacity-50 transition-opacity">Work</a>
-          <a href="#about" className="hover:opacity-50 transition-opacity">About</a>
-          <a href="#contact" className="hover:opacity-50 transition-opacity">Contact</a>
+        <div className="flex items-center gap-8">
+          <div className="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest">
+            <a href="#work" className="hover:opacity-50 transition-opacity">Work</a>
+            <a href="#about" className="hover:opacity-50 transition-opacity">About</a>
+            <a href="#contact" className="hover:opacity-50 transition-opacity">Contact</a>
+          </div>
+          <button 
+            onClick={toggleTheme}
+            className="p-2 hover:opacity-50 transition-opacity cursor-pointer"
+            aria-label="Toggle theme"
+          >
+            <AnimatePresence mode="wait">
+              {isDark ? (
+                <motion.div
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Sun size={20} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="moon"
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Moon size={20} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </button>
         </div>
       </nav>
 
